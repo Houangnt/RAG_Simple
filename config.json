@@ -1,0 +1,62 @@
+{
+    "log_folder": "/document-parsing/data/images/results", 
+    "debug" : 1, 
+    "AI_version" : "LLM.26Apr18",
+    "module_config": "/document-parsing/data/config_module.json",
+    "document_parser": {
+        "version": "chandra_vllm",
+        "chandra": {
+            "model_path": "/document-parsing/AI_Engine/weights/datalab-to--chandra", 
+            "device": "cuda:0"
+        }, 
+        "chandra_vllm": {
+            "host": "http://vllm_chandra:8005/v1", 
+            "port": 0, 
+            "model_name": "Chandra",
+            "api_key": "EMPTY"
+        }
+    }, 
+    "document_dense_embedding": {
+        "version": "qwen",
+        "qwen": {
+            "model_name": "qwen",
+            "model_path": "/document-parsing/AI_Engine/weights/Qwen--Qwen3-Embedding-4B",
+            "device" : "cuda:0"
+        }, 
+        "bge" : {
+            "model_name": "bge-m3",
+            "model_path": "/document-parsing/AI_Engine/weights/BAAI--bge-m3",
+            "device" : "cuda:3"
+        }
+    }, 
+    "document_sparse_embedding": {
+        "version": "qwen",
+        "splade": {
+            "model_name": "splade-cocondenser-ensembledistil",
+            "model_path": "/document-parsing/AI_Engine/weights/splade-cocondenser-ensembledistil",
+            "device" : "cuda:3"
+        }, 
+        "qwen": {
+            "model_name": "qwen",
+            "model_path": "/document-parsing/AI_Engine/weights/Qwen--Qwen3-Embedding-4B",
+            "device" : "cuda:0"
+        }
+    }, 
+    "document_database":{
+        "version": "qdrant", 
+        "qdrant" : {
+            "host": "http://qdrant:6333", 
+            "port": 2
+        }
+    }, 
+    "generate_llm": {
+        "version": "qwen", 
+        "qwen": {
+            "host": "http://vllm-server:8001/v1", 
+            "port": 0, 
+            "model_name": "Qwen/Qwen3-4B-AWQ",
+            "api_key": "EMPTY"
+        }
+    }
+}
+    
